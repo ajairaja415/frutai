@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FruitVision AI | Detection System</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #0b1020;
+    color: white;
+}
+
+/* NAVBAR */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: #11182b;
+    border-bottom: 1px solid #26314b;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #60e6b0;
+}
+
+.logo span {
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    color: #aab5cc;
+    font-size: 14px;
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding: 65px 20px 40px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 8px 18px;
+    background: #193b38;
+    color: #60e6b0;
+    border-radius: 30px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #60e6b0;
+}
+
+.hero p {
+    color: #aab5cc;
+    line-height: 1.7;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 86%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+/* CARDS */
+
+.card {
+    background: #141d32;
+    border: 1px solid #293651;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 25px;
+}
+
+.card h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: #9ba8c0;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+/* UPLOAD AREA */
+
+.upload-box {
+    border: 2px dashed #435477;
+    border-radius: 14px;
+    padding: 45px 20px;
+    text-align: center;
+    background: #10192c;
+}
+
+.upload-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.upload-box h3 {
+    margin-bottom: 10px;
+}
+
+.upload-box p {
+    color: #91a0ba;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.upload-btn {
+    background: #60e6b0;
+    color: #071a17;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    display: inline-block;
+}
+
+/* VIDEO */
+
+#videoPreview {
+    width: 100%;
+    max-height: 350px;
+    margin-top: 20px;
+    border-radius: 12px;
+    display: none;
+    background: black;
+}
+
+/* BUTTON */
+
+.process-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(90deg, #60e6b0, #36b9a0);
+    color: #071a17;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.process-btn:hover {
+    opacity: 0.85;
+}
+
+/* OUTPUT */
+
+.output-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.output-box {
+    background: #10192c;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #293651;
+    min-height: 160px;
+}
+
+.output-box h3 {
+    margin-bottom: 18px;
+    font-size: 16px;
+}
+
+.status {
+    color: #f5c66a;
+    background: #332b1c;
+    padding: 10px;
+    border-radius: 7px;
+    font-size: 13px;
+    display: inline-block;
+}
+
+/* FRUIT COUNT */
+
+.fruit-count {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px;
+    border-bottom: 1px solid #293651;
+    color: #cbd5e1;
+}
+
+.count {
+    color: #60e6b0;
+    font-weight: bold;
+}
+
+/* CONCLUSION */
+
+.conclusion {
+    background: #15322f;
+    border: 1px solid #28695b;
+    padding: 25px;
+    border-radius: 13px;
+}
+
+.conclusion h3 {
+    color: #60e6b0;
+    margin-bottom: 12px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #73819b;
+    font-size: 13px;
+    margin-top: 40px;
+}
+
+@media(max-width:700px) {
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .output-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        🍃 Fruit<span>Vision AI</span>
+    </div>
+
+    <div class="nav-links">
+        <span>Home</span>
+        <span>Detection</span>
+        <span>Results</span>
+        <span>About</span>
+    </div>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="tag">
+        ✦ AI POWERED OBJECT DETECTION
+    </div>
+
+    <h1>
+        Smart Fruit <span>Detection</span>
+    </h1>
+
+    <p>
+        Detect, Identify and Count Fruits Automatically
+        <br>
+        Using YOLO Based Object Detection Technology.
+    </p>
+
+</section>
+
+
+<div class="container">
+
+    <!-- UPLOAD SECTION -->
+
+    <div class="card">
+
+        <h2>📁 Upload Your Video</h2>
+
+        <p class="description">
+            Upload a video containing Apple, Orange and Mango
+            for AI-based detection and counting.
+        </p>
+
+        <div class="upload-box">
+
+            <div class="upload-icon">🎬</div>
+
+            <h3>Select Your Video</h3>
+
+            <p>
+                Supported formats: MP4, AVI, MOV, MKV
+            </p>
+
+            <label for="videoInput" class="upload-btn">
+                Choose Video
+            </label>
+
+            <input
+                type="file"
+                id="videoInput"
+                accept="video/*"
+            >
+
+            <video id="videoPreview" controls></video>
+
+        </div>
+
+        <button class="process-btn" onclick="processVideo()">
+            ⚡ Process Video
+        </button>
+
+    </div>
+
+
+    <!-- DETECTION OUTPUT -->
+
+    <div class="card">
+
+        <h2>🔍 Detection Output</h2>
+
+        <p class="description">
+            AI model detection results will appear here.
+        </p>
+
+        <div class="output-grid">
+
+            <div class="output-box">
+
+                <h3>📷 Bounding Box Detection</h3>
+
+                <span class="status" id="detectionStatus">
+                    Waiting for video...
+                </span>
+
+            </div>
+
+            <div class="output-box">
+
+                <h3>📊 Fruit Counting</h3>
+
+                <div class="fruit-count">
+                    🍎 Apple
+                    <span class="count" id="appleCount">--</span>
+                </div>
+
+                <div class="fruit-count">
+                    🍊 Orange
+                    <span class="count" id="orangeCount">--</span>
+                </div>
+
+                <div class="fruit-count">
+                    🥭 Mango
+                    <span class="count" id="mangoCount">--</span>
+                </div>
+
+                <div class="fruit-count">
+                    Total Fruits
+                    <span class="count" id="totalCount">--</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONCLUSION -->
+
+    <div class="card">
+
+        <div class="conclusion">
+
+            <h3>📋 Detection Conclusion</h3>
+
+            <p id="conclusionText">
+                No analysis available yet.
+                Upload a video and connect the YOLO model
+                to generate the detection report.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    FruitVision AI © 2026
+    <br><br>
+    Intelligent Fruit Detection and Counting System
+
+</footer>
+
+
+<script>
+
+// VIDEO UPLOAD
+
+const videoInput = document.getElementById("videoInput");
+
+const videoPreview = document.getElementById("videoPreview");
+
+videoInput.addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if(file) {
+
+        videoPreview.src = URL.createObjectURL(file);
+
+        videoPreview.style.display = "block";
+
+        document.getElementById("detectionStatus").innerText =
+            "Video uploaded successfully";
+
+    }
+
+});
+
+
+// PROCESS BUTTON
+
+function processVideo() {
+
+    if(!videoInput.files.length) {
+
+        alert("Please upload a video first!");
+
+        return;
+
+    }
+
+    document.getElementById("detectionStatus").innerText =
+        "YOLO model not connected yet";
+
+    document.getElementById("conclusionText").innerText =
+        "Video uploaded successfully. Connect the YOLO detection backend to identify fruits, generate bounding boxes and calculate fruit counts.";
+
+}
+
+</script>
+
+</body>
+</html>
