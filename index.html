@@ -438,51 +438,69 @@ footer {
 
 </footer>
 
-
 <script>
 
-// VIDEO UPLOAD
+const API_URL = "https://breakfast-wake-sophisticated-compounds.trycloudflare.com";
 
 const videoInput = document.getElementById("videoInput");
-
 const videoPreview = document.getElementById("videoPreview");
 
 videoInput.addEventListener("change", function() {
-
     const file = this.files[0];
-
-    if(file) {
-
+    if (file) {
         videoPreview.src = URL.createObjectURL(file);
-
         videoPreview.style.display = "block";
-
         document.getElementById("detectionStatus").innerText =
             "Video uploaded successfully";
-
     }
-
 });
 
+async function processVideo() {
 
-// PROCESS BUTTON
-
-function processVideo() {
-
-    if(!videoInput.files.length) {
-
+    if (!videoInput.files.length) {
         alert("Please upload a video first!");
-
         return;
-
     }
 
-    document.getElementById("detectionStatus").innerText =
-        "YOLO model not connected yet";
+    const status = document.getElementById("detectionStatus");
+    status.innerText = "Processing... please wait";
 
-    document.getElementById("conclusionText").innerText =
-        "Video uploaded successfully. Connect the YOLO detection backend to identify fruits, generate bounding boxes and calculate fruit counts.";
+    ["appleCount", "orangeCount", "mangoCount", "totalCount"].forEach(id => {
+        document.getElementById(id).innerText = "--";
+    });
 
+    const formData = new FormData();
+    formData.append("file", videoInput.files[0]);
+
+    try {
+        const res = await fetch(API_URL + "/detect", {
+            method: "POST",
+            body: formData
+        });
+
+        if (!res.ok) {
+            throw new Error("Server error " + res.status);
+        }
+
+        const data = await res.json();
+
+        document.getElementById("appleCount").innerText = data.apple;
+        document.getElementById("orangeCount").innerText = data.orange;
+        document.getElementById("mangoCount").innerText = data.mango;
+        document.getElementById("totalCount").innerText = data.total;
+
+        status.innerText = "Detection complete";
+
+        document.getElementById("conclusionText").innerText =
+            `Detected ${data.total} fruits: ${data.apple} apples, ` +
+            `${data.orange} oranges and ${data.mango} mangoes.`;
+
+    } catch (e) {
+        status.innerText = "Error connecting to server";
+        document.getElementById("conclusionText").innerText =
+            "Could not reach the detection backend. Make sure the server is running.";
+        console.error(e);
+    }
 }
 
 </script>
