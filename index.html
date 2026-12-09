@@ -15,6 +15,7 @@
     --line: #dfe4ea;
     --accent: #2563eb;
     --accent-dark: #1d4ed8;
+    --accent-soft: #eaf1ff;
     --apple: #ef4444;
     --orange: #fb923c;
     --mango: #facc15;
@@ -58,7 +59,7 @@ body {
     grid-template-columns: minmax(0, 1fr) 340px;
     gap: 24px;
     max-width: 1280px;
-    margin: 24px auto 48px;
+    margin: 24px auto 24px;
     padding: 0 28px;
     align-items: start;
 }
@@ -69,6 +70,22 @@ body {
 }
 .panel { padding: 22px; position: sticky; top: 20px; }
 .main { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+
+/* ---------- session bar ---------- */
+.sessionbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 16px;
+}
+.session-id { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.session-id .label { font-size: 13px; color: var(--muted); }
+.session-id code {
+    font-family: Consolas, "Courier New", monospace; font-size: 14px; font-weight: 600;
+    background: var(--accent-soft); color: var(--accent-dark);
+    padding: 3px 9px; border-radius: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.session-pick { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.session-pick select { max-width: 330px; }
 
 /* ---------- stage ---------- */
 .stage-wrap {
@@ -129,7 +146,7 @@ body {
 .bar.wait > div { width: 30%; animation: slide 1.2s ease-in-out infinite; }
 @keyframes slide { 0% { margin-left: -30%; } 100% { margin-left: 100%; } }
 
-/* ---------- results ---------- */
+/* ---------- live counts ---------- */
 .counts { display: grid; grid-template-columns: repeat(4, 1fr); }
 .count { padding: 18px 22px; border-right: 1px solid var(--line); }
 .count:last-child { border-right: 0; }
@@ -137,7 +154,7 @@ body {
 .count .swatch { width: 10px; height: 10px; border-radius: 50%; }
 .count .num { font-size: 38px; font-weight: 650; line-height: 1.15; margin-top: 4px; font-variant-numeric: tabular-nums; }
 .count.total .num { color: var(--accent); }
-.summary { padding: 16px 22px; border-top: 1px solid var(--line); color: var(--muted); max-width: 90ch; }
+.summary { padding: 16px 22px; border-top: 1px solid var(--line); color: var(--muted); }
 .summary.filled { color: var(--ink); }
 
 /* ---------- panel controls ---------- */
@@ -149,6 +166,11 @@ body {
 .hint { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
 
 input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+select, input[type="number"], input[type="url"] {
+    font: inherit; font-size: 13.5px; color: var(--ink);
+    padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
+}
 
 .seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 8px; padding: 3px; background: var(--bg); }
 .seg input { position: absolute; opacity: 0; pointer-events: none; }
@@ -181,7 +203,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .btn:disabled { background: #9db4ee; cursor: default; }
 .btn.ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); font-weight: 500; }
 .btn.ghost:hover { background: var(--bg); }
-.btn:focus-visible, summary:focus-visible, .empty:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn.small { width: auto; padding: 6px 12px; font-size: 13px; }
+.btn:focus-visible, summary:focus-visible, .empty:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .file-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
 .file-line span { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -190,11 +213,66 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 details { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
 summary { cursor: pointer; font-size: 13.5px; color: var(--muted); }
 .api-row { display: flex; gap: 8px; margin-top: 10px; }
-.api-row input {
-    flex: 1; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
-    font: inherit; font-size: 13px; color: var(--ink);
-}
+.api-row input { flex: 1; min-width: 0; }
 .api-row .btn { width: auto; padding: 8px 12px; font-size: 13px; }
+
+/* ---------- report ---------- */
+.report { max-width: 1280px; margin: 0 auto 40px; padding: 0 28px; }
+.report-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.report-head h2 { font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
+.report-head p { color: var(--muted); font-size: 14px; }
+.report-head p code { font-family: Consolas, "Courier New", monospace; color: var(--accent-dark); font-weight: 600; }
+.report-actions { display: flex; gap: 8px; }
+.report-empty {
+    background: var(--surface); border: 1px dashed var(--line); border-radius: 14px;
+    padding: 34px 20px; text-align: center; color: var(--muted);
+}
+.report-empty.error { color: var(--bad); border-color: #f1b8b8; }
+.report-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; min-width: 0; }
+.box.wide { grid-column: 1 / -1; }
+.box-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.box-head h3 { font-size: 15.5px; font-weight: 650; }
+.box-head .sub { font-size: 12.5px; color: var(--muted); }
+
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 14px; }
+.tile { padding: 12px 14px; border-right: 1px solid var(--line); }
+.tile:last-child { border-right: 0; }
+.tile .name { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); }
+.tile .swatch { width: 9px; height: 9px; border-radius: 50%; }
+.tile .num { font-size: 28px; font-weight: 650; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.tile.total .num { color: var(--accent); }
+
+dl.facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; font-size: 13.5px; }
+dl.facts dt { color: var(--muted); }
+dl.facts dd { font-weight: 500; overflow-wrap: anywhere; }
+
+.seg4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; border: 1px solid var(--line); border-radius: 8px; padding: 3px; background: var(--bg); margin-bottom: 12px; }
+.seg4 button {
+    font: inherit; font-size: 13px; padding: 6px 4px; border: 0; border-radius: 6px;
+    background: transparent; color: var(--muted); cursor: pointer;
+}
+.seg4 button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(16, 24, 40, .12); }
+.seg4 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.filters { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.filters .f { display: flex; flex-direction: column; gap: 4px; }
+.filters .f label { font-size: 12.5px; color: var(--muted); }
+.filters input[type="number"] { width: 92px; }
+.filters .check { flex-direction: row; align-items: center; gap: 8px; padding-bottom: 7px; }
+.filters .check label { font-size: 13.5px; color: var(--ink); }
+
+.table-wrap { overflow: auto; max-height: 320px; border: 1px solid var(--line); border-radius: 10px; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.tbl th, .tbl td { padding: 7px 12px; text-align: right; white-space: nowrap; }
+.tbl th:first-child, .tbl td:first-child { text-align: left; }
+.tbl thead th { position: sticky; top: 0; background: var(--bg); font-weight: 600; font-size: 12.5px; color: var(--muted); border-bottom: 1px solid var(--line); }
+.tbl tbody tr + tr td { border-top: 1px solid var(--line); }
+.tbl tbody tr.hit td { background: var(--accent-soft); }
+.tbl .fruit-cell { display: inline-flex; align-items: center; gap: 7px; }
+.tbl .fruit-cell i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.tbl .none td { text-align: center; color: var(--muted); padding: 22px; }
+.table-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; font-size: 13px; color: var(--muted); }
 
 footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 0 32px; }
 
@@ -202,15 +280,30 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 0 
     .workspace { grid-template-columns: 1fr; padding: 0 16px; }
     .panel { position: static; }
     .topbar { padding: 12px 16px; }
+    .report { padding: 0 16px; }
+    .report-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
     .counts { grid-template-columns: 1fr 1fr; }
     .count:nth-child(2) { border-right: 0; }
     .count:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .tiles { grid-template-columns: 1fr 1fr; }
+    .tile:nth-child(2) { border-right: 0; }
+    .tile:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
 }
 @media (prefers-reduced-motion: reduce) {
     .bar.wait > div { animation: none; }
     .bar > div, .empty { transition: none; }
+}
+
+/* ---------- print: only the report ---------- */
+@media print {
+    body { background: #fff; }
+    .topbar, .workspace, footer, .no-print { display: none !important; }
+    .report { max-width: none; padding: 0; margin: 0; }
+    .box { break-inside: avoid-page; }
+    .table-wrap { max-height: none; overflow: visible; }
+    .tbl thead th { position: static; }
 }
 </style>
 </head>
@@ -233,6 +326,19 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 0 
 <div class="workspace">
 
     <main class="main">
+
+        <section class="sessionbar" aria-label="Session">
+            <div class="session-id">
+                <span class="label">Session ID</span>
+                <code id="sessionId">Not started</code>
+                <button class="btn ghost small" id="copyId" type="button" disabled>Copy</button>
+            </div>
+            <div class="session-pick">
+                <label for="sessionSelect" class="label" style="font-size:13px;color:var(--muted)">Open a past session</label>
+                <select id="sessionSelect"><option value="">Select a session</option></select>
+                <button class="btn ghost small" id="refreshSessions" type="button">Refresh</button>
+            </div>
+        </section>
 
         <section class="stage-wrap">
             <div class="stage" id="stage">
@@ -339,13 +445,108 @@ footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 0 
 
 </div>
 
-<footer>FruitVision, fruit counting with YOLO-World and ByteTrack</footer>
+<!-- ======================= REPORT ======================= -->
+<section class="report" id="report" aria-label="Session report">
+    <div class="report-head">
+        <div>
+            <h2>Session report</h2>
+            <p id="reportSub">Saved in the database for every run. Start counting or open a past session.</p>
+        </div>
+        <div class="report-actions no-print">
+            <button class="btn ghost small" id="printBtn" type="button" disabled>Print report</button>
+        </div>
+    </div>
+
+    <div class="report-empty" id="reportEmpty" role="status">No session selected.</div>
+
+    <div class="report-grid" id="reportGrid" hidden>
+
+        <!-- 1. whole count -->
+        <section class="box" aria-labelledby="h-whole">
+            <div class="box-head"><h3 id="h-whole">Whole count</h3><span class="sub" id="wStatus"></span></div>
+            <div class="tiles">
+                <div class="tile"><div class="name"><span class="swatch" style="background:var(--apple)"></span>Apples</div><div class="num" id="wApple">0</div></div>
+                <div class="tile"><div class="name"><span class="swatch" style="background:var(--orange)"></span>Oranges</div><div class="num" id="wOrange">0</div></div>
+                <div class="tile"><div class="name"><span class="swatch" style="background:var(--mango)"></span>Mangoes</div><div class="num" id="wMango">0</div></div>
+                <div class="tile total"><div class="name">Total</div><div class="num" id="wTotal">0</div></div>
+            </div>
+            <dl class="facts" id="wFacts"></dl>
+        </section>
+
+        <!-- 2. individual count -->
+        <section class="box" aria-labelledby="h-ind">
+            <div class="box-head">
+                <h3 id="h-ind">Individual count</h3>
+                <button class="btn ghost small no-print" id="csvCounts" type="button">Download CSV</button>
+            </div>
+            <div class="seg4 no-print" id="countFilter" role="group" aria-label="Filter by fruit">
+                <button type="button" data-fruit="all" aria-pressed="true">All</button>
+                <button type="button" data-fruit="apple" aria-pressed="false">Apple</button>
+                <button type="button" data-fruit="orange" aria-pressed="false">Orange</button>
+                <button type="button" data-fruit="mango" aria-pressed="false">Mango</button>
+            </div>
+            <div class="table-wrap">
+                <table class="tbl">
+                    <thead><tr><th>No.</th><th>Fruit</th><th>Track ID</th><th>Frame</th><th>Time (s)</th></tr></thead>
+                    <tbody id="countBody"></tbody>
+                </table>
+            </div>
+            <div class="table-foot"><span id="countFoot"></span></div>
+        </section>
+
+        <!-- 3. frame log -->
+        <section class="box wide" aria-labelledby="h-frames">
+            <div class="box-head">
+                <h3 id="h-frames">Frame log</h3>
+                <button class="btn ghost small no-print" id="csvFrames" type="button">Download CSV</button>
+            </div>
+            <div class="filters no-print">
+                <div class="f">
+                    <label for="fFruit">Show frames with</label>
+                    <select id="fFruit">
+                        <option value="all">Any fruit</option>
+                        <option value="apple">Apples</option>
+                        <option value="orange">Oranges</option>
+                        <option value="mango">Mangoes</option>
+                    </select>
+                </div>
+                <div class="f"><label for="fFrom">From frame</label><input type="number" id="fFrom" min="1" placeholder="1"></div>
+                <div class="f"><label for="fTo">To frame</label><input type="number" id="fTo" min="1" placeholder="last"></div>
+                <div class="f check"><input type="checkbox" id="fOnly"><label for="fOnly">Only frames where a fruit was counted</label></div>
+                <button class="btn small" id="fApply" type="button">Apply</button>
+                <button class="btn ghost small" id="fReset" type="button">Reset</button>
+            </div>
+            <div class="table-wrap">
+                <table class="tbl">
+                    <thead>
+                        <tr>
+                            <th>Frame</th><th>Time (s)</th>
+                            <th>Apples seen</th><th>Oranges seen</th><th>Mangoes seen</th>
+                            <th>Apples counted</th><th>Oranges counted</th><th>Mangoes counted</th><th>Total counted</th>
+                        </tr>
+                    </thead>
+                    <tbody id="frameBody"></tbody>
+                </table>
+            </div>
+            <div class="table-foot">
+                <span id="frameFoot"></span>
+                <button class="btn ghost small no-print" id="moreFrames" type="button" hidden>Load more</button>
+            </div>
+        </section>
+
+    </div>
+</section>
+
+<footer>FruitVision, fruit counting with YOLO-World, ByteTrack and a Turso database</footer>
 
 <script>
 // Default backend address. You can also change it from "Backend connection" in the page.
-const DEFAULT_API = "https://win-interior-extensions-titled.trycloudflare.com";
+const DEFAULT_API = "https://alerts-networks-pharmacology-rome.trycloudflare.com";
 
 const $ = id => document.getElementById(id);
+const FRUITS = ["apple", "orange", "mango"];
+const NAMES = { apple: "Apple", orange: "Orange", mango: "Mango" };
+const COLORS = { apple: "var(--apple)", orange: "var(--orange)", mango: "var(--mango)" };
 
 /* ---------- backend address ---------- */
 function loadApi() {
@@ -364,28 +565,46 @@ $("saveApi").addEventListener("click", () => {
     try { localStorage.setItem("fv_api", JSON.stringify({ url: apiBase, def: DEFAULT_API })); } catch (e) {}
     setStatus("Backend address saved.");
     ping();
+    loadSessions();
 });
+
+async function getJson(path) {
+    const res = await fetch(api() + path);
+    if (!res.ok) {
+        let msg = "Server returned " + res.status;
+        try { const j = await res.json(); if (j.detail) msg = j.detail; } catch (e) {}
+        throw new Error(msg);
+    }
+    return res.json();
+}
 
 async function ping() {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 4000);
     try {
         const res = await fetch(api() + "/", { signal: ctrl.signal });
-        setPill(res.ok);
+        if (!res.ok) throw new Error("bad");
+        const info = await res.json();
+        const db = info.database === "turso" ? "Turso" : "local database";
+        setPill(true, "Backend online, " + db, info.database_error);
     } catch (e) {
-        setPill(false);
+        setPill(false, "Backend offline");
     } finally {
         clearTimeout(timer);
     }
 }
-function setPill(online) {
+function setPill(online, text, note) {
     $("backendPill").className = "pill " + (online ? "online" : "offline");
-    $("backendText").textContent = online ? "Backend online" : "Backend offline";
+    $("backendText").textContent = text;
+    $("backendPill").title = note ? "Turso problem: " + note : "";
 }
 
 /* ---------- state ---------- */
 let currentFile = null, previewUrl = null, liveUrl = null;
 let jobId = null, running = false, failures = 0, lastParams = null;
+let sessionId = null;
+let countFilter = "all", countRows = [];
+let frameRows = [], frameTotal = 0;
 
 const stage = $("stage"), preview = $("preview"), live = $("live");
 
@@ -467,7 +686,7 @@ $("stability").addEventListener("input", () => {
     $("stabilityOut").textContent = n + (n === "1" ? " frame" : " frames");
 });
 
-/* ---------- results ---------- */
+/* ---------- live results ---------- */
 const plural = (n, one, many) => n + " " + (n === 1 ? one : many);
 
 function setCounts(counts) {
@@ -493,6 +712,37 @@ function showFrame(blob) {
     };
     img.src = url;
 }
+
+/* ---------- session id ---------- */
+function setSessionId(id) {
+    sessionId = id;
+    $("sessionId").textContent = id || "Not started";
+    $("copyId").disabled = !id;
+}
+$("copyId").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(sessionId); $("copyId").textContent = "Copied"; }
+    catch (e) { $("copyId").textContent = "Select and copy"; }
+    setTimeout(() => $("copyId").textContent = "Copy", 1400);
+});
+
+async function loadSessions(selectId) {
+    try {
+        const data = await getJson("/sessions?limit=50");
+        const sel = $("sessionSelect");
+        sel.replaceChildren(new Option("Select a session", ""));
+        data.sessions.forEach(s => {
+            const when = (s.created_at || "").slice(5, 16);
+            const label = s.session_id + "  (" + plural(s.total || 0, "fruit", "fruits") + ", " + when + ")";
+            sel.add(new Option(label, s.session_id));
+        });
+        sel.value = selectId || "";
+    } catch (e) { /* backend offline: the list stays as it was */ }
+}
+$("refreshSessions").addEventListener("click", () => loadSessions(sessionId));
+$("sessionSelect").addEventListener("change", () => {
+    const id = $("sessionSelect").value;
+    if (id && !running) openSession(id);
+});
 
 /* ---------- start / live polling ---------- */
 $("startBtn").addEventListener("click", startCounting);
@@ -536,7 +786,11 @@ async function startCounting() {
     try {
         const res = await fetch(api() + "/start", { method: "POST", body: fd });
         if (!res.ok) throw new Error("Server returned " + res.status);
-        jobId = (await res.json()).job_id;
+        const data = await res.json();
+        jobId = data.job_id;
+        setSessionId(data.session_id || data.job_id);
+        $("sessionSelect").value = "";
+        showReportMessage("The report is saved when counting finishes.");
         showMode("live");
         poll();
     } catch (e) {
@@ -575,6 +829,11 @@ function updateProgress(s) {
         setBar(0, true);
         return;
     }
+    if (s.status === "saving") {
+        setStatus("Saving the report to the database…");
+        setBar(100, false);
+        return;
+    }
     if (s.total_frames > 0) {
         setBar(Math.min(100, (s.frame / s.total_frames) * 100), false);
         $("frameText").textContent = "Frame " + s.frame + " of " + s.total_frames;
@@ -588,7 +847,7 @@ function updateProgress(s) {
 function finish(s) {
     running = false;
     setBar(100, false);
-    setStatus("Counting complete.");
+    setStatus(s.db_error ? "Counting complete, but the report could not be saved." : "Counting complete.", !!s.db_error);
     $("startBtn").disabled = false;
     $("startBtn").textContent = "Count again";
 
@@ -604,6 +863,13 @@ function finish(s) {
         " the line at " + Math.round(p.line_pos * 100) + "% of the frame height, on the " +
         (p.side === "below" ? "lower" : "upper") + " side.";
     $("summary").className = "summary filled";
+
+    if (s.db_error) {
+        showReportMessage("The database could not save this session: " + s.db_error, true);
+    } else {
+        loadSessions(s.session_id);
+        openSession(s.session_id);
+    }
 }
 
 function stopWithError(message) {
@@ -616,10 +882,199 @@ function stopWithError(message) {
     if (previewUrl) showMode("preview");
 }
 
+/* ======================= report ======================= */
+function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+}
+const fmtTime = v => (v === null || v === undefined) ? "" : Number(v).toFixed(2);
+
+function showReportMessage(text, isError) {
+    $("reportGrid").hidden = true;
+    $("reportEmpty").hidden = false;
+    $("reportEmpty").textContent = text;
+    $("reportEmpty").className = "report-empty" + (isError ? " error" : "");
+    $("printBtn").disabled = true;
+}
+
+async function openSession(id) {
+    setSessionId(id);
+    $("sessionSelect").value = id;
+    countFilter = "all";
+    syncCountFilter();
+    $("fFruit").value = "all"; $("fFrom").value = ""; $("fTo").value = ""; $("fOnly").checked = false;
+    showReportMessage("Loading the report…");
+    try {
+        const data = await getJson("/sessions/" + encodeURIComponent(id));
+        renderWhole(data.session);
+        $("reportEmpty").hidden = true;
+        $("reportGrid").hidden = false;
+        $("printBtn").disabled = false;
+        await Promise.all([loadCounts(), loadFrames(true)]);
+    } catch (e) {
+        showReportMessage("Could not load the report: " + e.message, true);
+    }
+}
+
+/* ---- 1. whole count ---- */
+function renderWhole(s) {
+    $("wApple").textContent = s.apple;
+    $("wOrange").textContent = s.orange;
+    $("wMango").textContent = s.mango;
+    $("wTotal").textContent = s.total;
+    $("wStatus").textContent = s.status === "done" ? "Completed" : s.status;
+    $("reportSub").textContent = "";
+    $("reportSub").append("Session ", el("code", "", s.session_id), "  saved on " + (s.created_at || ""));
+
+    const seconds = s.fps ? (s.total_frames / s.fps).toFixed(1) + " s" : "";
+    const facts = [
+        ["Video", s.video_name || ""],
+        ["Started", s.created_at || ""],
+        ["Finished", s.finished_at || ""],
+        ["Frames", s.total_frames + (seconds ? " (" + seconds + ")" : "")],
+        ["Line position", Math.round((s.line_pos || 0) * 100) + "% from top"],
+        ["Counting side", s.side === "below" ? "Below the line" : "Above the line"],
+        ["Counting rule", s.rule === "cross" ? "Cross the line" : "Reach the line"],
+        ["Confidence", Number(s.conf).toFixed(2)],
+        ["Stability", s.min_frames + (s.min_frames === 1 ? " frame" : " frames")],
+        ["Fruits counted", (s.classes || "").split(",").filter(Boolean).map(c => NAMES[c] || c).join(", ")]
+    ];
+    const dl = $("wFacts");
+    dl.replaceChildren();
+    facts.forEach(([k, v]) => { dl.append(el("dt", "", k), el("dd", "", v)); });
+}
+
+/* ---- 2. individual count ---- */
+function syncCountFilter() {
+    document.querySelectorAll("#countFilter button").forEach(b =>
+        b.setAttribute("aria-pressed", String(b.dataset.fruit === countFilter)));
+}
+document.querySelectorAll("#countFilter button").forEach(b => b.addEventListener("click", () => {
+    countFilter = b.dataset.fruit;
+    syncCountFilter();
+    loadCounts();
+}));
+
+async function loadCounts() {
+    if (!sessionId) return;
+    try {
+        const data = await getJson("/sessions/" + encodeURIComponent(sessionId) + "/counts?fruit=" + countFilter);
+        countRows = data.rows;
+        const body = $("countBody");
+        body.replaceChildren();
+        if (!data.rows.length) {
+            const tr = el("tr", "none"), td = el("td", "", "No counted fruits for this filter.");
+            td.colSpan = 5; tr.append(td); body.append(tr);
+        }
+        data.rows.forEach(r => {
+            const tr = el("tr");
+            const fruit = el("td"), chip = el("span", "fruit-cell"), dot = el("i");
+            dot.style.background = COLORS[r.fruit] || "#999";
+            chip.append(dot, document.createTextNode(NAMES[r.fruit] || r.fruit));
+            fruit.append(chip);
+            tr.append(el("td", "", r.seq), fruit, el("td", "", r.track_id), el("td", "", r.frame_no), el("td", "", fmtTime(r.time_sec)));
+            body.append(tr);
+        });
+        const by = data.by_fruit || {};
+        $("countFoot").textContent = "Apples " + (by.apple || 0) + ", oranges " + (by.orange || 0) +
+            ", mangoes " + (by.mango || 0) + ". Showing " + data.rows.length + ".";
+    } catch (e) {
+        $("countFoot").textContent = "Could not load: " + e.message;
+    }
+}
+
+/* ---- 3. frame log ---- */
+function frameQuery(offset, limit) {
+    const q = new URLSearchParams({ fruit: $("fFruit").value, limit: limit, offset: offset });
+    const from = parseInt($("fFrom").value, 10), to = parseInt($("fTo").value, 10);
+    if (from > 0) q.set("frame_from", from);
+    if (to > 0) q.set("frame_to", to);
+    if ($("fOnly").checked) q.set("only_counted", "true");
+    return q.toString();
+}
+
+async function loadFrames(reset) {
+    if (!sessionId) return;
+    if (reset) { frameRows = []; $("frameBody").replaceChildren(); }
+    try {
+        const data = await getJson("/sessions/" + encodeURIComponent(sessionId) + "/frames?" + frameQuery(frameRows.length, 200));
+        frameTotal = data.total;
+        const body = $("frameBody");
+        data.rows.forEach(r => {
+            frameRows.push(r);
+            const tr = el("tr", r.new_counts > 0 ? "hit" : "");
+            [r.frame_no, fmtTime(r.time_sec), r.apple_seen, r.orange_seen, r.mango_seen,
+             r.apple_counted, r.orange_counted, r.mango_counted, r.total_counted]
+                .forEach(v => tr.append(el("td", "", v)));
+            body.append(tr);
+        });
+        if (!frameRows.length) {
+            const tr = el("tr", "none"), td = el("td", "", "No frames match these filters.");
+            td.colSpan = 9; tr.append(td); body.append(tr);
+        }
+        $("frameFoot").textContent = "Showing " + frameRows.length + " of " + frameTotal + " frames. Highlighted rows are frames where a fruit was counted.";
+        $("moreFrames").hidden = frameRows.length >= frameTotal;
+    } catch (e) {
+        $("frameFoot").textContent = "Could not load: " + e.message;
+    }
+}
+$("moreFrames").addEventListener("click", () => loadFrames(false));
+$("fApply").addEventListener("click", () => loadFrames(true));
+$("fFruit").addEventListener("change", () => loadFrames(true));
+$("fOnly").addEventListener("change", () => loadFrames(true));
+["fFrom", "fTo"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key === "Enter") loadFrames(true); }));
+$("fReset").addEventListener("click", () => {
+    $("fFruit").value = "all"; $("fFrom").value = ""; $("fTo").value = ""; $("fOnly").checked = false;
+    loadFrames(true);
+});
+
+/* ---- csv + print ---- */
+function downloadCsv(name, header, rows) {
+    const esc = v => { const s = v === null || v === undefined ? "" : String(v); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const text = [header, ...rows].map(r => r.map(esc).join(",")).join("\r\n");
+    const url = URL.createObjectURL(new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+$("csvCounts").addEventListener("click", () => {
+    downloadCsv(sessionId + "_individual_count.csv",
+        ["No", "Fruit", "Track ID", "Frame", "Time (s)"],
+        countRows.map(r => [r.seq, r.fruit, r.track_id, r.frame_no, fmtTime(r.time_sec)]));
+});
+
+$("csvFrames").addEventListener("click", async () => {
+    const button = $("csvFrames");
+    button.disabled = true;
+    try {
+        const all = [];
+        for (let offset = 0; ; offset += 1000) {                 // every row that matches the filters
+            const data = await getJson("/sessions/" + encodeURIComponent(sessionId) + "/frames?" + frameQuery(offset, 1000));
+            all.push(...data.rows);
+            if (all.length >= data.total || !data.rows.length) break;
+        }
+        downloadCsv(sessionId + "_frame_log.csv",
+            ["Frame", "Time (s)", "Apples seen", "Oranges seen", "Mangoes seen", "Apples counted", "Oranges counted", "Mangoes counted", "Total counted"],
+            all.map(r => [r.frame_no, fmtTime(r.time_sec), r.apple_seen, r.orange_seen, r.mango_seen,
+                          r.apple_counted, r.orange_counted, r.mango_counted, r.total_counted]));
+    } catch (e) {
+        $("frameFoot").textContent = "Could not export: " + e.message;
+    } finally {
+        button.disabled = false;
+    }
+});
+
+$("printBtn").addEventListener("click", () => window.print());
+
 /* ---------- init ---------- */
 showMode("empty");
 drawGuide();
 ping();
+loadSessions();
 setInterval(() => { if (!running) ping(); }, 15000);
 </script>
 
